@@ -25,7 +25,7 @@ panic = "abort"
 wasm = ["serde_json", "dprint-core/wasm"]
 
 [dependencies]
-dprint-core = { version = "0.80.3", default-features = false }
+dprint-core = { version = "0.80.4", default-features = false }
 mago-allocator = "1.43.0"
 mago-database = "1.59.0"
 mago-formatter = "1.63.2"
