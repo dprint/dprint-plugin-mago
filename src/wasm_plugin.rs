@@ -14,6 +14,7 @@ use dprint_core::plugins::PluginResolveConfigurationResult;
 use dprint_core::plugins::SyncFormatRequest;
 use dprint_core::plugins::SyncHostFormatRequest;
 use dprint_core::plugins::SyncPluginHandler;
+use dprint_core::plugins::decode_file_bytes;
 
 struct MagoPluginHandler;
 
@@ -52,7 +53,8 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
         version
       ),
       update_url: Some("https://plugins.dprint.dev/dprint/dprint-plugin-mago/latest.json".to_string()),
-      supports_range_formatting: Some(true),
+      supports_range_formatting: true,
+      skip_stable_format: false,
     }
   }
 
@@ -65,13 +67,14 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
     request: SyncFormatRequest<Configuration>,
     _format_with_host: impl FnMut(SyncHostFormatRequest) -> FormatResult,
   ) -> FormatResult {
-    let text = String::from_utf8(request.file_bytes)?;
-    let maybe_text = match request.range {
+    let (text, encoding) = decode_file_bytes(request.file_bytes)?;
+    let range = request.range.map(|range| encoding.text_range(&text, range));
+    let maybe_text = match range {
       Some(range) => super::format_text_range(request.file_path, &text, range, request.config),
       None => super::format_text(request.file_path, &text, request.config),
     }
     .map_err(CoreFormatError::new)?;
-    Ok(maybe_text.map(|t| t.into_bytes()))
+    Ok(maybe_text.map(|t| encoding.encode(t)))
   }
 }
 
