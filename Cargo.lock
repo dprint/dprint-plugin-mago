@@ -221,7 +221,7 @@ dependencies = [
 
 [[package]]
 name = "dprint-plugin-mago"
-version = "0.42.0"
+version = "0.42.1"
 dependencies = [
  "dprint-core",
  "dprint-development",
