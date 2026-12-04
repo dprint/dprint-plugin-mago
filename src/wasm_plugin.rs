@@ -52,7 +52,8 @@ impl SyncPluginHandler<Configuration> for MagoPluginHandler {
         version
       ),
       update_url: Some("https://plugins.dprint.dev/dprint/dprint-plugin-mago/latest.json".to_string()),
-      supports_range_formatting: Some(true),
+      supports_range_formatting: true,
+      skip_stable_format: false,
     }
   }
 
