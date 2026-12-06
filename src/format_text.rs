@@ -108,9 +108,11 @@ fn build_formatter<'arena>(arena: &'arena LocalArena, config: &Configuration) ->
 }
 
 fn build_php_version(config: &Configuration) -> PHPVersion {
+  // defaults to the latest version Mago supports, like Mago does
+  let latest = PHPVersion::LATEST;
   PHPVersion::new(
-    config.php_version_major.unwrap_or(8) as u32,
-    config.php_version_minor.unwrap_or(4) as u32,
+    config.php_version_major.map_or(latest.major(), u32::from),
+    config.php_version_minor.map_or(latest.minor(), u32::from),
     0,
   )
 }
