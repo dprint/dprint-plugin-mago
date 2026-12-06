@@ -104,13 +104,15 @@ fn is_php_file(file_path: &Path) -> bool {
 }
 
 fn build_formatter<'arena>(arena: &'arena LocalArena, config: &Configuration) -> Formatter<'arena, LocalArena> {
-  let php_version = PHPVersion::new(
+  Formatter::new(arena, build_php_version(config), build_format_settings(config))
+}
+
+fn build_php_version(config: &Configuration) -> PHPVersion {
+  PHPVersion::new(
     config.php_version_major.unwrap_or(8) as u32,
     config.php_version_minor.unwrap_or(4) as u32,
     0,
-  );
-  let settings = build_format_settings(config);
-  Formatter::new(arena, php_version, settings)
+  )
 }
 
 fn build_format_settings(config: &Configuration) -> FormatSettings {
@@ -499,5 +501,42 @@ mod test {
     let config = crate::configuration::Configuration::default();
     let result = format_text(std::path::Path::new("test.js"), input, &config).unwrap();
     assert!(result.is_none());
+  }
+
+  #[test]
+  fn schema_defaults_match_default_config() {
+    use dprint_core::configuration::ConfigKeyMap;
+    use dprint_core::configuration::GlobalConfiguration;
+
+    let schema: serde_json::Value = serde_json::from_str(include_str!("../deployment/schema.json")).unwrap();
+    let defaults = schema["properties"]
+      .as_object()
+      .unwrap()
+      .iter()
+      .map(|(name, property)| (name.clone(), property["default"].clone()))
+      .collect::<serde_json::Map<_, _>>();
+    let defaults: ConfigKeyMap = serde_json::from_value(serde_json::Value::Object(defaults)).unwrap();
+
+    let global_config = GlobalConfiguration::default();
+    let schema_result = crate::configuration::resolve_config(defaults, &global_config);
+    assert!(
+      schema_result.diagnostics.is_empty(),
+      "{:?}",
+      schema_result
+        .diagnostics
+        .iter()
+        .map(|d| &d.property_name)
+        .collect::<Vec<_>>()
+    );
+    let default_config = crate::configuration::resolve_config(ConfigKeyMap::new(), &global_config).config;
+
+    pretty_assertions::assert_eq!(
+      build_format_settings(&schema_result.config),
+      build_format_settings(&default_config)
+    );
+    assert_eq!(
+      build_php_version(&schema_result.config),
+      build_php_version(&default_config)
+    );
   }
 }
