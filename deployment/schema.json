@@ -283,10 +283,10 @@
     "endOfLine": {
       "description": "End-of-line character sequence.",
       "type": "string",
-      "default": "lf",
+      "default": "auto",
       "oneOf": [{
         "const": "auto",
-        "description": "Automatically determine line endings."
+        "description": "Line feed, the same as `lf`. Mago doesn't detect the line endings of the file."
       }, {
         "const": "lf",
         "description": "Line feed."
