@@ -104,8 +104,7 @@ fn is_php_file(file_path: &Path) -> bool {
 }
 
 fn build_formatter<'arena>(arena: &'arena LocalArena, config: &Configuration) -> Formatter<'arena, LocalArena> {
-  let settings = build_format_settings(config);
-  Formatter::new(arena, build_php_version(config), settings)
+  Formatter::new(arena, build_php_version(config), build_format_settings(config))
 }
 
 fn build_php_version(config: &Configuration) -> PHPVersion {
