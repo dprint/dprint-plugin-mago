@@ -246,7 +246,7 @@
     },
     "phpVersionMinor": {
       "description": "PHP minor version for parsing.",
-      "default": 4,
+      "default": 5,
       "type": "integer",
       "minimum": 0,
       "maximum": 255
@@ -756,9 +756,6 @@
       "default": false,
       "type": "boolean",
       "x-example": {
-        "config": {
-          "phpVersionMinor": 5
-        },
         "input": [
           "<?php",
           "",
