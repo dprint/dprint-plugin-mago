@@ -5,50 +5,43 @@
 import { $, CargoToml, getLatestCrateVersion, semver } from "automation";
 import { aiFixMagoUpdate } from "./ai_fix.ts";
 
+// the Mago crates in Cargo.toml. Mago releases them together, so they're all bumped
+// together to keep their minimum versions in step with the formatter.
+const magoCrates = ["mago-allocator", "mago-database", "mago-formatter", "mago-php-version"] as const;
+type MagoCrate = typeof magoCrates[number];
+type MagoVersions = Record<MagoCrate, string>;
+
 const rootDirPath = $.path(import.meta.dirname!).parentOrThrow();
 const cargoToml = new CargoToml(rootDirPath.join("Cargo.toml"));
 const currentVersions = getMagoCargoTomlVersions(cargoToml.text());
 
 $.logStep("Getting latest versions from crates.io...");
 const latestVersions = await getLatestMagoVersions();
+const currentFormatter = currentVersions["mago-formatter"];
+const latestFormatter = latestVersions["mago-formatter"];
 
-const hasFormatterUpdate = currentVersions.formatter !== latestVersions.formatter;
-const hasPhpVersionUpdate = currentVersions.phpVersion !== latestVersions.phpVersion;
-
-if (!hasFormatterUpdate) {
+if (currentFormatter === latestFormatter) {
   $.log("No new formatter updates found. Exiting.");
   Deno.exit(0);
 }
 
 $.log("Found new versions:");
-if (hasFormatterUpdate) {
-  $.log(`  mago-formatter: ${currentVersions.formatter} -> ${latestVersions.formatter}`);
-}
-if (hasPhpVersionUpdate) {
-  $.log(`  mago-php-version: ${currentVersions.phpVersion} -> ${latestVersions.phpVersion}`);
+const updatedCrates = magoCrates.filter((crate) => currentVersions[crate] !== latestVersions[crate]);
+for (const crate of updatedCrates) {
+  $.log(`  ${crate}: ${currentVersions[crate]} -> ${latestVersions[crate]}`);
 }
 
 $.logStep("Updating rust-toolchain.toml...");
-await updateRustToolchain(latestVersions.formatter);
+await updateRustToolchain(latestFormatter);
 
 $.logStep("Updating Cargo.toml...");
-const isPatchBump = hasFormatterUpdate
-  ? semver.parse(currentVersions.formatter).major === semver.parse(latestVersions.formatter).major
-    && semver.parse(currentVersions.formatter).minor === semver.parse(latestVersions.formatter).minor
-  : true;
+const isPatchBump = semver.parse(currentFormatter).major === semver.parse(latestFormatter).major
+  && semver.parse(currentFormatter).minor === semver.parse(latestFormatter).minor;
 
-// Update mago-formatter version
-if (hasFormatterUpdate) {
+for (const crate of updatedCrates) {
   cargoToml.replaceAll(
-    `mago-formatter = "${currentVersions.formatter}"`,
-    `mago-formatter = "${latestVersions.formatter}"`,
-  );
-}
-// Update mago-php-version
-if (hasPhpVersionUpdate) {
-  cargoToml.replaceAll(
-    `mago-php-version = "${currentVersions.phpVersion}"`,
-    `mago-php-version = "${latestVersions.phpVersion}"`,
+    `${crate} = "${currentVersions[crate]}"`,
+    `${crate} = "${latestVersions[crate]}"`,
   );
 }
 
@@ -66,8 +59,8 @@ if (!isPatchBump || !checks.passed) {
   }
   await aiFixMagoUpdate({
     isPatchBump,
-    fromVersion: currentVersions.formatter,
-    toVersion: latestVersions.formatter,
+    fromVersion: currentFormatter,
+    toVersion: latestFormatter,
     checksPassed: checks.passed,
     // hand the failing output to the AI so it can go straight to fixing
     // instead of re-running the checks just to rediscover the errors.
@@ -86,7 +79,7 @@ if (Deno.args.includes("--skip-publish")) {
 
 $.logStep(`Committing Mago version bump commit...`);
 await $`git add .`;
-const message = `${isPatchBump ? "fix" : "feat"}: update to Mago ${latestVersions.formatter}`;
+const message = `${isPatchBump ? "fix" : "feat"}: update to Mago ${latestFormatter}`;
 await $`git commit -m ${message}`;
 
 $.logStep("Bumping version in Cargo.toml...");
@@ -149,36 +142,22 @@ function checkCommands() {
   ];
 }
 
-interface MagoVersions {
-  formatter: string;
-  phpVersion: string;
-}
-
 function getMagoCargoTomlVersions(text: string): MagoVersions {
-  const formatterMatch = text.match(/mago-formatter = "([^"]+)"/);
-  const formatter = formatterMatch?.[1];
-  if (formatter == null) {
-    throw new Error("Could not find mago-formatter version in Cargo.toml.");
+  const versions = {} as MagoVersions;
+  for (const crate of magoCrates) {
+    const version = text.match(new RegExp(`^${crate} = "([^"]+)"`, "m"))?.[1];
+    if (version == null) {
+      throw new Error(`Could not find ${crate} version in Cargo.toml.`);
+    }
+    $.logLight(`Found ${crate} version in Cargo.toml:`, version);
+    versions[crate] = version;
   }
-
-  const phpVersionMatch = text.match(/mago-php-version = "([^"]+)"/);
-  const phpVersion = phpVersionMatch?.[1];
-  if (phpVersion == null) {
-    throw new Error("Could not find mago-php-version version in Cargo.toml.");
-  }
-
-  $.logLight("Found mago-formatter version in Cargo.toml:", formatter);
-  $.logLight("Found mago-php-version version in Cargo.toml:", phpVersion);
-
-  return { formatter, phpVersion };
+  return versions;
 }
 
 async function getLatestMagoVersions(): Promise<MagoVersions> {
-  const [formatter, phpVersion] = await Promise.all([
-    getLatestVersion("mago-formatter"),
-    getLatestVersion("mago-php-version"),
-  ]);
-  return { formatter, phpVersion };
+  const versions = await Promise.all(magoCrates.map((crate) => getLatestVersion(crate)));
+  return Object.fromEntries(magoCrates.map((crate, i) => [crate, versions[i]])) as MagoVersions;
 }
 
 async function updateRustToolchain(magoVersion: string) {

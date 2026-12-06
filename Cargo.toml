@@ -26,8 +26,8 @@ wasm = ["serde_json", "dprint-core/wasm"]
 
 [dependencies]
 dprint-core = { version = "0.80.6", default-features = false }
-mago-allocator = "1.43.0"
-mago-database = "1.59.0"
+mago-allocator = "1.64.0"
+mago-database = "1.64.0"
 mago-formatter = "1.64.0"
 mago-php-version = "1.64.0"
 serde = { version = "1.0.210", features = ["derive"] }
