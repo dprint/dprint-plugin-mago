@@ -5,7 +5,7 @@
 import { $, CargoToml, getLatestCrateVersion, semver } from "automation";
 import { aiFixMagoUpdate } from "./ai_fix.ts";
 
-// the Mago crates in Cargo.toml. Mago releases them together, so they're all bumped
+// The Mago crates in Cargo.toml. Mago releases them together, so they're all bumped
 // together to keep their minimum versions in step with the formatter.
 const magoCrates = ["mago-allocator", "mago-database", "mago-formatter", "mago-php-version"] as const;
 type MagoCrate = typeof magoCrates[number];
