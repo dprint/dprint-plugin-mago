@@ -2,7 +2,7 @@ Wrapper plugin that formats PHP code via [Mago](https://github.com/carthage-soft
 
 Formats .php files.
 
-## Install and Setup
+## Install and setup
 
 In your project's directory with a dprint.json file, run:
 
@@ -12,7 +12,7 @@ dprint add mago
 
 This will update your config file to have an entry for the plugin. Then optionally specify a `"mago"` property to add configuration:
 
-```json
+```jsonc
 {
   "mago": {
     // mago's config goes here
