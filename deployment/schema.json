@@ -295,7 +295,7 @@
       }
     },
     "endOfLine": {
-      "description": "End-of-line character sequence.",
+      "description": "End-of-line character sequence. When it isn't set, a global `newLineKind` of `auto` keeps the line endings of each file.",
       "type": "string",
       "default": "auto",
       "oneOf": [{

@@ -42,6 +42,7 @@ pub fn resolve_config(
         .line_width
         .map(|l| std::cmp::min(u16::MAX as u32, l) as u16),
     );
+  let end_of_line = get_nullable_value(&mut config, "endOfLine", &mut diagnostics);
 
   let resolved_config = Configuration {
     // PHP version settings
@@ -52,11 +53,13 @@ pub fn resolve_config(
     print_width,
     tab_width,
     use_tabs,
-    end_of_line: get_nullable_value(&mut config, "endOfLine", &mut diagnostics).or(match global_config.new_line_kind {
+    end_of_line: end_of_line.or(match global_config.new_line_kind {
       Some(NewLineKind::CarriageReturnLineFeed) => Some(EndOfLine::Crlf),
       Some(NewLineKind::LineFeed) => Some(EndOfLine::Lf),
       _ => None,
     }),
+    // Mago's own `auto` always writes line feeds, so the global `auto` is done by the plugin
+    keep_line_endings: end_of_line.is_none() && global_config.new_line_kind == Some(NewLineKind::Auto),
 
     // Quote and punctuation
     single_quote: get_nullable_value(&mut config, "singleQuote", &mut diagnostics),
