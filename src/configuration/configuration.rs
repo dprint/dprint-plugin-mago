@@ -127,6 +127,9 @@ pub struct Configuration {
   pub tab_width: Option<u8>,
   pub use_tabs: Option<bool>,
   pub end_of_line: Option<EndOfLine>,
+  /// Keeps the line endings each file already has, which a global `newLineKind`
+  /// of `auto` asks for when `endOfLine` isn't set.
+  pub keep_line_endings: bool,
 
   // Quote and punctuation
   pub single_quote: Option<bool>,

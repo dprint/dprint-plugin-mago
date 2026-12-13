@@ -2,6 +2,8 @@ use std::borrow::Cow;
 use std::ops::Range;
 use std::path::Path;
 
+use dprint_core::configuration::NewLineKind;
+use dprint_core::configuration::resolve_new_line_kind;
 use mago_allocator::LocalArena;
 use mago_database::file::File;
 use mago_formatter::Formatter;
@@ -33,7 +35,7 @@ pub fn format_text(file_path: &Path, input_text: &str, config: &Configuration) -
   }
 
   let arena = LocalArena::new();
-  let formatter = build_formatter(&arena, config);
+  let formatter = build_formatter(&arena, config, input_text);
 
   // mago_formatter::Formatter::format_code requires Cow<'static, [u8]>,
   // so the runtime inputs are converted to owned Vec<u8>.
@@ -72,7 +74,7 @@ pub fn format_text_range(
   };
 
   let arena = LocalArena::new();
-  let formatter = build_formatter(&arena, config);
+  let formatter = build_formatter(&arena, config, input_text);
 
   // File requires Cow<'static, [u8]>, so the runtime inputs are converted to owned Vec<u8>
   let file_name = file_path.to_string_lossy().into_owned().into_bytes();
@@ -103,8 +105,19 @@ fn is_php_file(file_path: &Path) -> bool {
     .is_some_and(|ext| ext.eq_ignore_ascii_case("php"))
 }
 
-fn build_formatter<'arena>(arena: &'arena LocalArena, config: &Configuration) -> Formatter<'arena, LocalArena> {
-  Formatter::new(arena, build_php_version(config), build_format_settings(config))
+fn build_formatter<'arena>(
+  arena: &'arena LocalArena,
+  config: &Configuration,
+  input_text: &str,
+) -> Formatter<'arena, LocalArena> {
+  let mut settings = build_format_settings(config);
+  if config.keep_line_endings {
+    settings.end_of_line = match resolve_new_line_kind(input_text, NewLineKind::Auto) {
+      "\r\n" => EndOfLine::Crlf,
+      _ => EndOfLine::Lf,
+    };
+  }
+  Formatter::new(arena, build_php_version(config), settings)
 }
 
 fn build_php_version(config: &Configuration) -> PHPVersion {

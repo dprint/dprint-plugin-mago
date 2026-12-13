@@ -63,6 +63,37 @@ fn should_return_none_for_non_php_files() {
 }
 
 #[test]
+fn should_keep_line_endings_with_global_new_line_kind_auto() {
+  let config = resolve_with_global_new_line_kind(ConfigKeyMap::new(), NewLineKind::Auto);
+  let file_path = PathBuf::from("./file.php");
+  let result = format_text(&file_path, "<?php\r\n\r\n$a   =   1;\r\n", &config).unwrap();
+  assert_eq!(result.unwrap(), "<?php\r\n\r\n$a = 1;\r\n");
+  let result = format_text(&file_path, "<?php\r\n\r\n$a = 1;\r\n", &config).unwrap();
+  assert!(result.is_none());
+  let result = format_text(&file_path, "<?php\n\n$a   =   1;\n", &config).unwrap();
+  assert_eq!(result.unwrap(), "<?php\n\n$a = 1;\n");
+
+  // the line breaks a range adds are the file's too
+  let text = "<?php\r\n\r\nclass A\r\n{\r\n    public function   b( $x ){return $x;}\r\n}\r\n";
+  let start = text.find("b( $x )").unwrap();
+  let result = format_text_range(&file_path, text, start..start + 7, &config).unwrap();
+  assert_eq!(
+    result.unwrap(),
+    "<?php\r\n\r\nclass A\r\n{\r\n    public function b($x)\r\n    {\r\n        return $x;\r\n    }\r\n}\r\n"
+  );
+}
+
+#[test]
+fn should_prefer_end_of_line_over_global_new_line_kind_auto() {
+  let mut config = ConfigKeyMap::new();
+  config.insert("endOfLine".to_string(), ConfigKeyValue::from_str("auto"));
+  let config = resolve_with_global_new_line_kind(config, NewLineKind::Auto);
+  // Mago's `auto` is a line feed
+  let result = format_text(&PathBuf::from("./file.php"), "<?php\r\n\r\n$a = 1;\r\n", &config).unwrap();
+  assert_eq!(result.unwrap(), "<?php\n\n$a = 1;\n");
+}
+
+#[test]
 fn should_format_range_in_statement() {
   let text = "<?php\n\n$a=1;\n$b   =   2;\n$c=3;\n";
   let start = text.find("=   2").unwrap();
@@ -114,4 +145,14 @@ fn should_return_none_for_range_in_non_php_files() {
 
 fn format_php_range(text: &str, range: std::ops::Range<usize>) -> Option<String> {
   format_text_range(&PathBuf::from("./file.php"), text, range, &Configuration::default()).unwrap()
+}
+
+fn resolve_with_global_new_line_kind(config: ConfigKeyMap, new_line_kind: NewLineKind) -> Configuration {
+  let global_config = GlobalConfiguration {
+    new_line_kind: Some(new_line_kind),
+    ..Default::default()
+  };
+  let result = resolve_config(config, &global_config);
+  ensure_no_diagnostics(&result.diagnostics);
+  result.config
 }
