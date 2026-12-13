@@ -129,6 +129,9 @@ pub struct Configuration {
   pub end_of_line: Option<EndOfLine>,
   /// Keeps the line endings each file already has, which a global `newLineKind`
   /// of `auto` asks for when `endOfLine` isn't set.
+  // not an option, so it's left out of the resolved config dprint shows. dprint's
+  // incremental cache already changes with the global config
+  #[serde(skip)]
   pub keep_line_endings: bool,
 
   // Quote and punctuation

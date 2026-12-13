@@ -65,6 +65,9 @@ fn should_return_none_for_non_php_files() {
 #[test]
 fn should_keep_line_endings_with_global_new_line_kind_auto() {
   let config = resolve_with_global_new_line_kind(ConfigKeyMap::new(), NewLineKind::Auto);
+  // it isn't an option, so it isn't in the resolved config dprint shows
+  let resolved_config = serde_json::to_value(&config).unwrap();
+  assert!(resolved_config.get("keepLineEndings").is_none());
   let file_path = PathBuf::from("./file.php");
   let result = format_text(&file_path, "<?php\r\n\r\n$a   =   1;\r\n", &config).unwrap();
   assert_eq!(result.unwrap(), "<?php\r\n\r\n$a = 1;\r\n");
