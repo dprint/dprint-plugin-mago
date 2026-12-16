@@ -428,9 +428,9 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 
 [[package]]
 name = "mago-allocator"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c1e57cbbb54b5946765e464bfd181c0921214ac792849d733b7efdc16a9a1540"
+checksum = "b093604aeabc301eb816f49c9b7232e9c428807ff4751067a5d33c9d039ff740"
 dependencies = [
  "allocator-api2",
  "blink-alloc",
@@ -439,9 +439,9 @@ dependencies = [
 
 [[package]]
 name = "mago-database"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e32680eb34e163736277d37f95c45af0c18a73d8517aedec7cba5b1b18a2fb11"
+checksum = "de82ad9cc3c81b83ce9a2304f6a19b94d6b1a87b45e9b2f72cf3efe8001be9ff"
 dependencies = [
  "foldhash",
  "glob",
@@ -456,9 +456,9 @@ dependencies = [
 
 [[package]]
 name = "mago-formatter"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3b091f4321b714ef51c47c572058211e196097641ac79950ba4652999775777e"
+checksum = "5d923f051b9eb74b21e08dbf2e6a1ec44f6d7555d8fa4f7f4dec6025d2fa523d"
 dependencies = [
  "foldhash",
  "mago-allocator",
@@ -473,9 +473,9 @@ dependencies = [
 
 [[package]]
 name = "mago-formatter-core"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3ca44947158bd5e521185faac5d65909e3e1ba2b4778eec378d6ab83b090f1f8"
+checksum = "50477fd18def5949ac502959836b2e3c76e4930d17be4b06dabbb838d995ef3e"
 dependencies = [
  "mago-allocator",
  "memchr",
@@ -485,18 +485,18 @@ dependencies = [
 
 [[package]]
 name = "mago-php-version"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dbc3475b6f3f560d4fcf872319549fbbef39ddb9429ecae5631864959654ee40"
+checksum = "04bfaf4732baa7cab18c944a29486a661797bb3bd6c0ef9905f8e5d0f885fdbe"
 dependencies = [
  "schemars",
 ]
 
 [[package]]
 name = "mago-reporting"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5228aaa2f68105e89a98b16f022e502b757f8bb9cea01698fba66f808bfbfc0b"
+checksum = "3be2ae1d301def9317173f19545ef105b3522f8b7d5bb32c5504cf1211c02399"
 dependencies = [
  "ariadne",
  "blake3",
@@ -517,18 +517,18 @@ dependencies = [
 
 [[package]]
 name = "mago-span"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b2a9557f883238642a7af6b248fe412352e7e172616597ec7b052caddc7329d"
+checksum = "8ebd7d22a6dae65fb07956c11e0f2dc37734d248204d25b4384a9e09f6a64bfb"
 dependencies = [
  "mago-database",
 ]
 
 [[package]]
 name = "mago-syntax"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67cef2003b38eb86ab72a8528cfcec2e5a4355b9ad3ec6a6c6b69d03a591b3c1"
+checksum = "3582f8ee32015096a6fa93d1ebba009e1d5122fea8ffdfff3998b5505a57682f"
 dependencies = [
  "mago-allocator",
  "mago-database",
@@ -544,9 +544,9 @@ dependencies = [
 
 [[package]]
 name = "mago-syntax-core"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c8af8e631bfd92be7eda74bddfdfcc18ca50c8bd2a93eaa552b0ed955c374672"
+checksum = "3d5f248a0788b946fd801093faf027f86a3c0174c74c3a3271b88f2b9f314b2c"
 dependencies = [
  "mago-allocator",
  "mago-database",
@@ -556,9 +556,9 @@ dependencies = [
 
 [[package]]
 name = "mago-text-edit"
-version = "1.65.1"
+version = "1.66.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "04aed40943a7a9296cf5fa2d635b7fb09403aff67458b1f69a868c6695ec79c2"
+checksum = "078e5fa040951a0bce40baa3aeff89eaccedacd956ff08d903c4844764ba61c5"
 
 [[package]]
 name = "memchr"
@@ -1025,7 +1025,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.60.2",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
