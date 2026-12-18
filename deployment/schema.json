@@ -260,7 +260,7 @@
     },
     "phpVersionMinor": {
       "description": "PHP minor version for parsing.",
-      "default": 5,
+      "default": 6,
       "type": "integer",
       "minimum": 0,
       "maximum": 255
