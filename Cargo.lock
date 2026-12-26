@@ -428,9 +428,9 @@ checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
 
 [[package]]
 name = "mago-allocator"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b7692f58a79f2d8a67a695c93fa1d4785db41fbe84336810499aa605f7081cd5"
+checksum = "0b3715cc11e4af3335fc8b072ebcf46cfeb9abab112c9cbd6b7ee2cd4256de6a"
 dependencies = [
  "allocator-api2",
  "blink-alloc",
@@ -439,9 +439,9 @@ dependencies = [
 
 [[package]]
 name = "mago-database"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "922931d584b72dd6ebf1b2e29038a1729839a406fc0eea67ab094342eca3c0c1"
+checksum = "042e9cdc04b96650d733d4fdcc61f329c000683821b1cf934ac8a1823e210977"
 dependencies = [
  "foldhash",
  "glob",
@@ -456,9 +456,9 @@ dependencies = [
 
 [[package]]
 name = "mago-formatter"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4697a38cbf4fe9c677e539af7da58a64225064023a051be5be459a863bf8722a"
+checksum = "2a139b5dee4109ed321e99c7f5cc4ec49e21ebd2f571a42588287ebeb96d0842"
 dependencies = [
  "foldhash",
  "mago-allocator",
@@ -473,9 +473,9 @@ dependencies = [
 
 [[package]]
 name = "mago-formatter-core"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0398cf6402afb1a119e76c9dbd4a866ec9f220ec857153e200a9cd9587b8b58"
+checksum = "a61f3598a972dd9e6192eb5efaf9828ac82af30b2eae4dc330c3d4dccb083278"
 dependencies = [
  "mago-allocator",
  "memchr",
@@ -485,18 +485,18 @@ dependencies = [
 
 [[package]]
 name = "mago-php-version"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f8d84d8827718d566266e463cf41ea3a635b699011bb801369e32adda7aa07e"
+checksum = "d2d831eed35e42de7362e9596d334f9688d1edb4737456cc53b29e14bc404768"
 dependencies = [
  "schemars",
 ]
 
 [[package]]
 name = "mago-reporting"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27f4bdd157cae542395f8645ab68aa5dbe84eab209df8d8d96101a28cb9ab835"
+checksum = "adb5b970d9f6d4bae9d0678bb73fd7be9051f875c87a646bc5da05f9ceab1a17"
 dependencies = [
  "ariadne",
  "blake3",
@@ -517,18 +517,18 @@ dependencies = [
 
 [[package]]
 name = "mago-span"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bd82949e6172415a18678912603f015b101d9e5b49f221241a2fc2822684f363"
+checksum = "518a94bcfadf266da1c33659190b3e4078546b00cb8bcc939a4cb5bea1015162"
 dependencies = [
  "mago-database",
 ]
 
 [[package]]
 name = "mago-syntax"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f0d0017e95edea39395e24722c639e4be929bdd1b8f2b9b27529a66525d8e0dd"
+checksum = "b2526c8b568ade169a54b16fe4e7dfdc4bd296fb0a1216c2cd82828324f4bde9"
 dependencies = [
  "mago-allocator",
  "mago-database",
@@ -544,9 +544,9 @@ dependencies = [
 
 [[package]]
 name = "mago-syntax-core"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b51bd55ec8dd5c7acbc9d01fcba51d463ee2d24b99397549dcbfd053a668655"
+checksum = "8caacb846863973514ac5b1b0a28a97e97e2896204a298312f71b853b218a78b"
 dependencies = [
  "mago-allocator",
  "mago-database",
@@ -556,9 +556,9 @@ dependencies = [
 
 [[package]]
 name = "mago-text-edit"
-version = "1.69.1"
+version = "1.70.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4644ff98cd5b991700b167246c2fab0c24cb0503e45946815f54d92717ba02e"
+checksum = "f0113e980724c38dac2862e6d3569d94e63a48cdd0531b5a8d59baa1a70c4745"
 
 [[package]]
 name = "memchr"
