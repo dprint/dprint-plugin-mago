@@ -1,0 +1,25 @@
+~~ trailingCommaInArguments: false, preserveBreakingArgumentList: true ~~
+== should omit trailing comma in call arguments while keeping it in arrays ==
+<?php
+$arr = [
+    'a',
+    'b',
+];
+
+foo(
+    'a',
+    'b',
+);
+
+[expect]
+<?php
+
+$arr = [
+    'a',
+    'b',
+];
+
+foo(
+    'a',
+    'b'
+);

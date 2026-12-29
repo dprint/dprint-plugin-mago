@@ -43,6 +43,7 @@ pub fn resolve_config(
         .map(|l| std::cmp::min(u16::MAX as u32, l) as u16),
     );
   let end_of_line = get_nullable_value(&mut config, "endOfLine", &mut diagnostics);
+  let trailing_comma = get_nullable_value(&mut config, "trailingComma", &mut diagnostics);
 
   let resolved_config = Configuration {
     // PHP version settings
@@ -63,7 +64,9 @@ pub fn resolve_config(
 
     // Quote and punctuation
     single_quote: get_nullable_value(&mut config, "singleQuote", &mut diagnostics),
-    trailing_comma: get_nullable_value(&mut config, "trailingComma", &mut diagnostics),
+    trailing_comma,
+    trailing_comma_in_arguments: get_nullable_value(&mut config, "trailingCommaInArguments", &mut diagnostics)
+      .or(trailing_comma),
     remove_trailing_close_tag: get_nullable_value(&mut config, "removeTrailingCloseTag", &mut diagnostics),
 
     // Brace styles
@@ -195,6 +198,11 @@ pub fn resolve_config(
     parentheses_around_new_in_member_access: get_nullable_value(
       &mut config,
       "parenthesesAroundNewInMemberAccess",
+      &mut diagnostics,
+    ),
+    parentheses_around_assignment_operand: get_nullable_value(
+      &mut config,
+      "parenthesesAroundAssignmentOperand",
       &mut diagnostics,
     ),
     parentheses_in_new_expression: get_nullable_value(&mut config, "parenthesesInNewExpression", &mut diagnostics),

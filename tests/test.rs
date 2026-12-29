@@ -146,6 +146,24 @@ fn should_return_none_for_range_in_non_php_files() {
   assert!(result.is_none());
 }
 
+#[test]
+fn should_inherit_trailing_comma_in_arguments_from_trailing_comma() {
+  let mut config = ConfigKeyMap::new();
+  config.insert("trailingComma".to_string(), ConfigKeyValue::Bool(false));
+  config.insert("preserveBreakingArgumentList".to_string(), ConfigKeyValue::Bool(true));
+  let result = resolve_config(config, &GlobalConfiguration::default());
+  ensure_no_diagnostics(&result.diagnostics);
+  assert_eq!(result.config.trailing_comma_in_arguments, Some(false));
+
+  let formatted = format_text(
+    &PathBuf::from("./file.php"),
+    "<?php\n\nfoo(\n    'a',\n    'b',\n);\n",
+    &result.config,
+  )
+  .unwrap();
+  assert_eq!(formatted.unwrap(), "<?php\n\nfoo(\n    'a',\n    'b'\n);\n");
+}
+
 fn format_php_range(text: &str, range: std::ops::Range<usize>) -> Option<String> {
   format_text_range(&PathBuf::from("./file.php"), text, range, &Configuration::default()).unwrap()
 }

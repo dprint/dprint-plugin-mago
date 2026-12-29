@@ -1,0 +1,29 @@
+~~ parenthesesAroundAssignmentOperand: false ~~
+== should keep assignment operands without extra parentheses ==
+<?php
+if (!$user = find()) {
+    return;
+}
+
+while (false !== $line = next_line()) {
+    echo $line;
+}
+
+if (null === ($user = find())) {
+    return;
+}
+
+[expect]
+<?php
+
+if (!$user = find()) {
+    return;
+}
+
+while (false !== $line = next_line()) {
+    echo $line;
+}
+
+if (null === ($user = find())) {
+    return;
+}
