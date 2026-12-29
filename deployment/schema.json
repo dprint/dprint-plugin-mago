@@ -90,6 +90,7 @@
       "description": "When lists and expressions break across lines, and which existing line breaks are kept.",
       "properties": [
         "trailingComma",
+        "trailingCommaInArguments",
         "preserveBreakingArgumentList",
         "inlineSingleBreakingValueArgument",
         "preserveBreakingArrayLike",
@@ -179,6 +180,7 @@
         "omitRedundantBitwiseBinaryExpressionParentheses",
         "preserveRedundantLogicalBinaryExpressionParentheses",
         "parenthesesAroundNewInMemberAccess",
+        "parenthesesAroundAssignmentOperand",
         "parenthesesInNewExpression",
         "parenthesesInExitAndDie",
         "parenthesesInAttribute"
@@ -339,6 +341,25 @@
           "    'green',",
           "    'blue'",
           "];"
+        ]
+      }
+    },
+    "trailingCommaInArguments": {
+      "description": "Add a trailing comma to multi-line call arguments, `isset()`, and `unset()`.",
+      "default": true,
+      "type": "boolean",
+      "x-overrides": "trailingComma",
+      "x-example": {
+        "config": {
+          "preserveBreakingArgumentList": true
+        },
+        "input": [
+          "<?php",
+          "",
+          "createUser(",
+          "    'Alice',",
+          "    'alice@example.com'",
+          ");"
         ]
       }
     },
@@ -1064,6 +1085,20 @@
           "<?php",
           "",
           "$date = new DateTime()->format('Y-m-d');"
+        ]
+      }
+    },
+    "parenthesesAroundAssignmentOperand": {
+      "description": "Add parentheses around an assignment used as an operand (ex. `!($user = find())`).",
+      "default": true,
+      "type": "boolean",
+      "x-example": {
+        "input": [
+          "<?php",
+          "",
+          "if (!$user = find()) {",
+          "    abort();",
+          "}"
         ]
       }
     },

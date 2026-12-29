@@ -159,6 +159,9 @@ fn build_format_settings(config: &Configuration) -> FormatSettings {
   if let Some(trailing_comma) = config.trailing_comma {
     settings.trailing_comma = trailing_comma;
   }
+  if let Some(trailing_comma_in_arguments) = config.trailing_comma_in_arguments {
+    settings.trailing_comma_in_arguments = Some(trailing_comma_in_arguments);
+  }
   if let Some(remove_trailing_close_tag) = config.remove_trailing_close_tag {
     settings.remove_trailing_close_tag = remove_trailing_close_tag;
   }
@@ -340,6 +343,9 @@ fn build_format_settings(config: &Configuration) -> FormatSettings {
   }
   if let Some(v) = config.parentheses_around_new_in_member_access {
     settings.parentheses_around_new_in_member_access = v;
+  }
+  if let Some(v) = config.parentheses_around_assignment_operand {
+    settings.parentheses_around_assignment_operand = v;
   }
   if let Some(v) = config.parentheses_in_new_expression {
     settings.parentheses_in_new_expression = v;
@@ -545,10 +551,21 @@ mod test {
     );
     let default_config = crate::configuration::resolve_config(ConfigKeyMap::new(), &global_config).config;
 
-    pretty_assertions::assert_eq!(
-      build_format_settings(&schema_result.config),
-      build_format_settings(&default_config)
+    let mut schema_settings = build_format_settings(&schema_result.config);
+    let mut default_settings = build_format_settings(&default_config);
+    // compare effective values since None falls back to trailing_comma in Mago
+    schema_settings.trailing_comma_in_arguments = Some(
+      schema_settings
+        .trailing_comma_in_arguments
+        .unwrap_or(schema_settings.trailing_comma),
     );
+    default_settings.trailing_comma_in_arguments = Some(
+      default_settings
+        .trailing_comma_in_arguments
+        .unwrap_or(default_settings.trailing_comma),
+    );
+
+    pretty_assertions::assert_eq!(schema_settings, default_settings);
     assert_eq!(
       build_php_version(&schema_result.config),
       build_php_version(&default_config)

@@ -137,6 +137,7 @@ pub struct Configuration {
   // Quote and punctuation
   pub single_quote: Option<bool>,
   pub trailing_comma: Option<bool>,
+  pub trailing_comma_in_arguments: Option<bool>,
   pub remove_trailing_close_tag: Option<bool>,
 
   // Brace styles
@@ -198,6 +199,7 @@ pub struct Configuration {
   // Type hints and syntax
   pub null_type_hint: Option<NullTypeHint>,
   pub parentheses_around_new_in_member_access: Option<bool>,
+  pub parentheses_around_assignment_operand: Option<bool>,
   pub parentheses_in_new_expression: Option<bool>,
   pub parentheses_in_exit_and_die: Option<bool>,
   pub parentheses_in_attribute: Option<bool>,
